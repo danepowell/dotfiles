@@ -61,6 +61,11 @@
 (setq whitespace-global-modes '(not markdown-mode))
 (global-whitespace-mode t)
 
+;; Strip trailing whitespace
+(add-hook 'yaml-mode-hook
+          (lambda ()
+            (add-hook 'before-save-hook #'delete-trailing-whitespace nil t)))
+
 ;; File associations
 (add-to-list 'auto-mode-alist '("\\.launch\\'" . sgml-mode))
 
